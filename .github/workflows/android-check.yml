@@ -1,4 +1,4 @@
-name: HalfCraft Android Check
+name: HalfCraft HL2 Check
 
 on:
   workflow_dispatch:
@@ -11,10 +11,5 @@ jobs:
       - name: Download source
         uses: actions/checkout@v4
 
-      - name: Check project files
-        run: |
-          echo "Checking HalfCraft..."
-          test -f Makefile
-          test -f source/halfcraft_client.vpc
-          test -f source/halfcraft_server.vpc
-          echo "Project files found!"
+      - name: Setup HL2 SDK
+        run: python tools/build/setup_sdk.py --engine hl2
