@@ -53,7 +53,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="check out the sdk trees and apply halfcraft's patches")
     parser.add_argument("--engine", choices=["all", *sdk.TREES], default="all")
     options = parser.parse_args()
-    for tree in sdk.trees("hl2dm" if options.engine == "hl2dm" else "all"):
+    for tree in sdk.trees(options.engine):
         setup(tree)
 
 
