@@ -1,0 +1,16 @@
+name: Check SDK access
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check HalfCraft repository
+        uses: actions/checkout@v4
+
+      - name: Check SDK repository
+        run: |
+          git ls-remote https://github.com/hardlightbridge/hl2dm-sp.git
+          
